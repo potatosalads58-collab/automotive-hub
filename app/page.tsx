@@ -450,7 +450,7 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
           )}
         </div>
         <div className="flex items-center gap-3 px-5 pt-5">
-          <img src="/instagram/logo-full-bg.png" alt="X Motors" className="w-9 h-9 object-contain rounded-full" />
+          <img src="/instagram/logo-full-bg.png" alt="British Automotive" className="w-9 h-9 object-contain rounded-full" />
           <div className="leading-tight">
             <p className="text-white text-sm font-medium">xmotors.me</p>
           </div>
@@ -720,7 +720,7 @@ export default function Home() {
       {/* BIG OUTLINE MARQUEE */}
       <section className="overflow-hidden border-y border-zinc-900 bg-black py-10">
         <Marquee
-          items={['X MOTORS', 'EXTRAORDINARY CARS', 'EXPERT HANDS']}
+          items={['BRITISH AUTOMOTIVE', 'EXTRAORDINARY CARS', 'EXPERT HANDS']}
           itemClassName="outline-text font-display font-light uppercase leading-none text-[clamp(2.8rem,11vw,7rem)]"
           speed={55}
         />

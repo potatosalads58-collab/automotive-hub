@@ -82,7 +82,7 @@ export default function Footer() {
 
           <div>
             <p className="text-[11px] tracking-[0.3em] text-zinc-500 mb-5">
-              X Motors
+              British Automotive
             </p>
 
             <div className="flex flex-col gap-3.5">
@@ -212,7 +212,7 @@ export default function Footer() {
               <circle cx="12" cy="10" r="3" />
             </svg>
 
-            X Motors - Abu Dhabi Media Building - 15A St - Al Qouz Ind.first - Al Quoz - Dubai - United Arab Emirates
+            British Automotive - Abu Dhabi Media Building - 15A St - Al Qouz Ind.first - Al Quoz - Dubai - United Arab Emirates
           </Link>
 
         </div>
@@ -223,10 +223,10 @@ export default function Footer() {
 
         <Link
           href="/"
-          aria-label="X Motors Home"
+          aria-label="British Automotive Home"
           className="text-zinc-600 text-xs tracking-[0.2em] hover:text-zinc-400 transition-colors"
         >
-          © 2026 X MOTORS
+          © 2026 British Automotive
         </Link>
 
       </div>
@@ -251,12 +251,12 @@ export default function Footer() {
 
         <Link
           href="/"
-          aria-label="X Motors Home"
+          aria-label="British Automotive Home"
           className="inline-flex"
         >
           <img
-            src="/X-Motors-Logo.png"
-            alt="X Motors"
+            src="/British-Automotive-Logo.png"
+            alt="British Automotive"
             className="h-10 w-auto opacity-60 hover:opacity-85 transition-opacity"
           />
         </Link>

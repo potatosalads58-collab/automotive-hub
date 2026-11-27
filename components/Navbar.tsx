@@ -54,7 +54,7 @@ export default function Navbar() {
           <span className={`bar ${menuOpen ? 'bar-2-open' : ''}`}></span>
           <span className={`bar ${menuOpen ? 'bar-3-open' : ''}`}></span>
         </button>
-        <a href="/"><img src="/X-Motors-Logo.png" alt="Automotive Hub" className="h-10 w-auto md:h-14" /></a>
+        <a href="/"><img src="/British-Automotive-Logo.png" alt="British Automotive" className="h-10 w-auto md:h-14" /></a>
         <div className="w-6" />
       </nav>
 
