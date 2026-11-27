@@ -7,9 +7,9 @@ import { urlFor } from '../sanity/lib/imageUrl'
 
 const INSTAGRAM_URL = 'https://instagram.com/xmotors.me'
 const CURRENCY = 'AED'
-const EXPERIENCE_SINCE = 2011
-const FOUNDED_YEAR = 2023
-const FOLLOWERS_K = 750
+const EXPERIENCE_SINCE = 2000
+const FOUNDED_YEAR = 2000
+const FOLLOWERS_K = 55
 
 const quickLinks = [
   { title: "Available Vehicles", img: "available-vehicles.jpg", href: "/inventory" },
@@ -17,8 +17,8 @@ const quickLinks = [
 ]
 
 const showcase = [
-  { n: '01', title: 'Classic Supercars', line: 'Icons that earned their reputation.', img: '/Xmotors-classic.jpg' },
-  { n: '02', title: 'Hypercars', line: 'The extreme end of what is possible.', img: '/Xmotors-modern.jpg' },
+  { n: '01', title: 'Supercars', line: 'Icons that earned their reputation.', img: '/Xmotors-classic.jpg' },
+  { n: '02', title: 'sportcars', line: 'The extreme end of what is possible.', img: '/Xmotors-modern.jpg' },
   { n: '03', title: 'Luxury', line: 'Refinement, without compromise.', img: '/Xmotors-luxury.jpg' },
 ]
 
@@ -446,7 +446,7 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
                   <span key={i} className={`w-1.5 h-1.5 rounded-full ${i === imgIndex ? "bg-white" : "bg-white/30"}`} />
                 ))}
               </div>
-            </>
+            </> 
           )}
         </div>
         <div className="flex items-center gap-3 px-5 pt-5">
@@ -580,7 +580,7 @@ export default function Home() {
         )}
 
         <div className="absolute bottom-24 left-0 right-0 z-20 px-6 text-center">
-          <LetterReveal text="DUBAI · LUXURY · PERFORMANCE" className="mb-5 text-[11px] tracking-[0.4em] text-zinc-300" />
+          <LetterReveal text="CAIRO · LUXURY · PERFORMANCE" className="mb-5 text-[11px] tracking-[0.4em] text-zinc-300" />
           <RevealHeading
             as="h1"
             text="EXTRAORDINARY CARS. | EXPERT HANDS."
@@ -610,7 +610,7 @@ export default function Home() {
         {/* marquee strip */}
         <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/15 py-3 text-zinc-400">
           <Marquee
-            items={['CLASSIC SUPERCARS', 'HYPERCARS', 'LUXURY', 'DUBAI']}
+            items={['CLASSIC SUPERCARS', 'HYPERCARS', 'LUXURY', 'CAIRO']}
             itemClassName="text-[11px] tracking-[0.4em]"
           />
         </div>
@@ -762,6 +762,7 @@ export default function Home() {
             ))}
           </div>
         </div>
+
 
         {filteredNews.length === 0 ? (
           <p className="px-6 text-zinc-600 text-sm">Loading...</p>
