@@ -17,9 +17,9 @@ const quickLinks = [
 ]
 
 const showcase = [
-  { n: '01', title: 'Supercars', line: 'Icons that earned their reputation.', img: '/Xmotors-classic.jpg' },
-  { n: '02', title: 'sportcars', line: 'The extreme end of what is possible.', img: '/Xmotors-modern.jpg' },
-  { n: '03', title: 'Luxury', line: 'Refinement, without compromise.', img: '/Xmotors-luxury.jpg' },
+  { n: '01', title: 'Supercars', line: 'Icons that earned their reputation.', img: '/BritishAuto-super.jpg' },
+  { n: '02', title: 'sportcars', line: 'The extreme end of what is possible.', img: '/BritishAuto-sports.jpg' },
+  { n: '03', title: 'Luxury', line: 'Refinement, without compromise.', img: '/BritishAuto-luxury.jpg' },
 ]
 
 type MotorNewsItem = {
