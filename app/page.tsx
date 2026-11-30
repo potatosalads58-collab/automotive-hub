@@ -610,7 +610,7 @@ export default function Home() {
         {/* marquee strip */}
         <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/15 py-3 text-zinc-400">
           <Marquee
-            items={['CLASSIC SUPERCARS', 'HYPERCARS', 'LUXURY', 'CAIRO']}
+            items={['SUPERCARS', 'Sports Cars', 'LUXURY', 'CAIRO']}
             itemClassName="text-[11px] tracking-[0.4em]"
           />
         </div>
@@ -660,7 +660,7 @@ export default function Home() {
               </div>
               <div className="px-2 py-8">
                 <p className="mb-3 font-display font-light leading-none text-[clamp(2rem,8vw,3.2rem)]">
-                  <CountNumber from={FOUNDED_YEAR + 11} to={FOUNDED_YEAR} duration={1800} />
+                  <CountNumber from={FOUNDED_YEAR + 30} to={FOUNDED_YEAR} duration={1800} />
                 </p>
                 <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">ESTABLISHED</p>
               </div>
