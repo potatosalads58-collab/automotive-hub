@@ -36,7 +36,7 @@ type InstagramPost = {
   comments: number
   date: string
   caption: string
-  URL: string
+  url: string
 }
 
 const instagramPosts: InstagramPost[] = [
