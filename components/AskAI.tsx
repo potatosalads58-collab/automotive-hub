@@ -136,34 +136,25 @@ export default function AskAI() {
       `}</style>
 
       {!open && (
-  <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[80] flex items-center pointer-events-none">
-     {/* مش هيمسك أي لمسة أو كليك خالص */}
-         <span className="hint-label text-[9px] tracking-[0.2em] text-zinc-400 whitespace-nowrap mr-2">
-           pull to ask ai
-       </span>
+        <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[80] flex items-center pointer-events-none">
+          <span className="hint-label text-[9px] tracking-[0.2em] text-zinc-400 whitespace-nowrap mr-2">
+            pull to ask ai
+          </span>
 
-    {/* ده بس اللي يستقبل اللمس والسحب */}
-    <div
-      className="hint-bar pointer-events-auto ..."
-      // باقي الـ props والـ handlers بتاعتك هنا
-    />
-  </div>
-)}
-
-    {/* The only real touch/drag target — tight to the edge */}
-    <button
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onClick={handleTabClick}
-      aria-label="Ask AI — swipe to open"
-      className="flex items-center justify-center py-6 pl-2 pr-1.5 touch-none cursor-grab active:cursor-grabbing"
-    >
-      <span className="hint-bar block w-[3px] h-16 rounded-full bg-white" />
-    </button>
-  </div>
-)}
+          <button
+            type="button"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onClick={handleTabClick}
+            aria-label="Ask AI — swipe to open"
+            className="pointer-events-auto flex items-center justify-center py-6 pl-2 pr-1.5 touch-none cursor-grab active:cursor-grabbing"
+          >
+            <span className="hint-bar block w-[3px] h-16 rounded-full bg-white" />
+          </button>
+        </div>
+      )}
 
       {open && maximized && (
         <div className="fixed inset-0 bg-black/60 z-[85]" onClick={closePanel} />
