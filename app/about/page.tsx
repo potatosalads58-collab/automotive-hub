@@ -11,7 +11,7 @@ import Footer from '@/components/Footer'
   /ba-owner.jpg        portrait of the owner, ideally 4:5
   /ba-film.mp4         the cinematic film (for example the Rolls-Royce ad)
 */
- const [videoEnded, setVideoEnded] = useState(false)
+
 const FOUNDED_YEAR = 2000
 const OWNER_NAME = 'Mohamed Zaki'
 // Optional line next to "OWNER". Leave empty to hide it.
@@ -401,6 +401,7 @@ export default function AboutPage() {
   const yearsInBusiness = currentYear - FOUNDED_YEAR
   const [firstName, ...restName] = OWNER_NAME.split(' ')
   const ownerHeading = `${firstName} | ${restName.join(' ')}.`
+   const [videoEnded, setVideoEnded] = useState(false)
 
   return (
     <main className="bg-black text-white overflow-x-hidden">
