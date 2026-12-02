@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
         {tab === 'privacy' ? (
           <RevealOnScroll>
             <Section title="Information We Collect">
-              <p>When you browse X Motors, enquire about a vehicle, or submit a car for sale, we may collect personal details such as your name, phone number, email address, and any information you choose to share through our contact and enquiry forms — including vehicle documents and photos submitted through the Sell Your Car process.</p>
+              <p>When you browse British Automotive, enquire about a vehicle, or submit a car for sale, we may collect personal details such as your name, phone number, email address, and any information you choose to share through our contact and enquiry forms — including vehicle documents and photos submitted through the Sell Your Car process.</p>
             </Section>
             <Section title="How We Use Your Information">
               <p>We use the information you provide to respond to enquiries, process vehicle submissions, share relevant listings, and improve our services. We do not sell your personal information to third parties.</p>
@@ -123,16 +123,16 @@ export default function PrivacyPolicyPage() {
               <p>You may request access to, correction of, or deletion of your personal data held by us at any time by contacting us using the details below.</p>
             </Section>
             <Section title="Contact Us">
-              <p>For any privacy-related questions, reach out to us at info@xmotors.me or {PHONE.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3')}.</p>
+              <p>For any privacy-related questions, reach out to us at info@british-automotive.com or {PHONE.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3')}.</p>
             </Section>
           </RevealOnScroll>
         ) : (
           <RevealOnScroll>
             <Section title="Acceptance of Terms">
-              <p>By accessing or using the X Motors website, you agree to be bound by these Terms &amp; Conditions. If you do not agree with any part of these terms, please discontinue use of the site.</p>
+              <p>By accessing or using the British Automotive website, you agree to be bound by these Terms &amp; Conditions. If you do not agree with any part of these terms, please discontinue use of the site.</p>
             </Section>
             <Section title="Use of the Website">
-              <p>This website is provided for the purpose of browsing vehicle listings, submitting enquiries, and requesting to sell a vehicle through X Motors. You agree not to misuse the site, attempt unauthorized access, or submit false information.</p>
+              <p>This website is provided for the purpose of browsing vehicle listings, submitting enquiries, and requesting to sell a vehicle through British Automotive. You agree not to misuse the site, attempt unauthorized access, or submit false information.</p>
             </Section>
             <Section title="Vehicle Listings & Accuracy">
               <p>While we make every effort to ensure vehicle listings are accurate and up to date, specifications, pricing, and availability are subject to change without prior notice. We recommend confirming all details directly with our team before making a purchasing decision.</p>
@@ -141,16 +141,16 @@ export default function PrivacyPolicyPage() {
               <p>Information and photos submitted through our Sell Your Car form are used solely to evaluate and list your vehicle. Submitting a vehicle does not guarantee acceptance, listing, or a specific offer price.</p>
             </Section>
             <Section title="Pricing">
-              <p>All prices displayed are in  (AED) unless otherwise stated, and are subject to change. Final pricing is confirmed directly with our sales team.</p>
+              <p>All prices displayed are in  (EGP) unless otherwise stated, and are subject to change. Final pricing is confirmed directly with our sales team.</p>
             </Section>
             <Section title="Intellectual Property">
-              <p>All content on this website, including images, logos, and text, is the property of X Motors and may not be reproduced or used without written permission.</p>
+              <p>All content on this website, including images, logos, and text, is the property of British Automotive and may not be reproduced or used without written permission.</p>
             </Section>
             <Section title="Limitation of Liability">
-              <p>X Motors is not liable for any indirect or consequential loss arising from the use of this website or reliance on the information provided herein.</p>
+              <p>British Automotive is not liable for any indirect or consequential loss arising from the use of this website or reliance on the information provided herein.</p>
             </Section>
             <Section title="Governing Law">
-              <p>These Terms &amp; Conditions are governed by the laws of the United Arab Emirates.</p>
+              <p>These Terms &amp; Conditions are governed by the laws of the Arab Republic of Egypt.</p>
             </Section>
           </RevealOnScroll>
         )}
