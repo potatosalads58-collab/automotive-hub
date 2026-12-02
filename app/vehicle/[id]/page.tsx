@@ -251,13 +251,13 @@ const shareLinks = {
       ) : (
         <>
           {/* IMAGE CAROUSEL */}
-<section className="relative w-full aspect-auto overflow-hidden bg-zinc-950">
+<section className="relative w-full min-h-[320px] sm:min-h-[420px] md:min-h-[520px] flex items-center justify-center overflow-hidden bg-zinc-950">
   {images.length > 0 && (
     <img
       key={imgIndex}
       src={urlFor(images[imgIndex]).width(1200).fit('max').url()}
       alt={car.title}
-      className="w-full h-auto object-contain"
+      className="w-full h-auto max-h-[75vh] object-contain"
       style={{ animation: 'fadeUp 0.6s ease' }}
     />
   )}

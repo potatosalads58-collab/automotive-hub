@@ -4,14 +4,39 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 /*
-  IMAGES (put in /public):
-  /xm-about-hero.jpg   dark, cinematic car shot
-  /xm-studio.jpg       studio shot on pure white background, no text on it
-  /xm-detail.jpg       close-up detail on white background (wing, wheel, headlight)
+  IMAGES / VIDEO (put in /public):
+  /ba-about-hero.jpg   dark, cinematic hero shot
+  /ba-showroom.jpg     wide shot of the showroom or a lineup of cars
+  /ba-detail.jpg       close-up detail (emblem, wheel, stitching)
+  /ba-owner.jpg        portrait of the owner, ideally 4:5
+  /ba-film.mp4         the cinematic film (for example the Rolls-Royce ad)
 */
 
-const EXPERIENCE_SINCE = 2011
-const FOLLOWERS_K = 750
+const FOUNDED_YEAR = 2000
+const OWNER_NAME = 'Mohamed Zaki'
+// Optional line next to "OWNER". Leave empty to hide it.
+// Only add an official title with the owner's approval and his exact wording.
+const OWNER_TITLE = ''
+
+function SoundOnIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+    </svg>
+  )
+}
+function SoundOffIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  )
+}
+
+/* ============ ANIMATION TOOLKIT ============ */
 
 function useInView<T extends HTMLElement>(threshold = 0.15, once = false): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null)
@@ -58,8 +83,8 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
 
 // Word-by-word heading. Use "|" inside the text to force a line break.
 function RevealHeading({
-  text, as = 'h2', className = '', wordDelay = 70,
-}: { text: string; as?: 'h1' | 'h2' | 'h3'; className?: string; wordDelay?: number }) {
+  text, as = 'h2', className = '', style, wordDelay = 70,
+}: { text: string; as?: 'h1' | 'h2' | 'h3'; className?: string; style?: React.CSSProperties; wordDelay?: number }) {
   const [ref, visible] = useInView<HTMLHeadingElement>(0.3)
   let index = 0
 
@@ -83,9 +108,9 @@ function RevealHeading({
     )
   })
 
-  if (as === 'h1') return <h1 ref={ref} className={className}>{content}</h1>
-  if (as === 'h3') return <h3 ref={ref} className={className}>{content}</h3>
-  return <h2 ref={ref} className={className}>{content}</h2>
+  if (as === 'h1') return <h1 ref={ref} className={className} style={style}>{content}</h1>
+  if (as === 'h3') return <h3 ref={ref} className={className} style={style}>{content}</h3>
+  return <h2 ref={ref} className={className} style={style}>{content}</h2>
 }
 
 function LetterReveal({ text, className = '' }: { text: string; className?: string }) {
@@ -227,24 +252,18 @@ function ParallaxImage({
 function WipeFrame({
   children, className = '', style, delay = 0,
 }: { children: ReactNode; className?: string; style?: React.CSSProperties; delay?: number }) {
-  const [ref, visible] = useInView<HTMLDivElement>(0.05, true)
+  const [ref, visible] = useInView<HTMLDivElement>(0.15, true)
   return (
     <div
       ref={ref}
-      className={`relative overflow-hidden ${className || ''}`}
-      style={style}
+      className={className}
+      style={{
+        ...style,
+        clipPath: visible ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)',
+        transition: `clip-path 1.3s cubic-bezier(0.77,0,0.175,1) ${delay}ms`,
+      }}
     >
-      {/* الصورة أو المحتوى الحقيقي قاعد في مكانه وثابت ومستحيل يختفي */}
       {children}
-      
-      {/* طبقة الستارة البيضاء اللي بتعمل أنيميشن الـ Wipe لفوق */}
-      <div
-        className="pointer-events-none absolute inset-0 z-20 bg-white"
-        style={{
-          transform: visible ? 'translateY(-101%)' : 'translateY(0%)',
-          transition: `transform 1.3s cubic-bezier(0.77,0,0.175,1) ${delay}ms`,
-        }}
-      />
     </div>
   )
 }
@@ -264,7 +283,7 @@ function GiantWord({ n, word, line }: { n: string; word: string; line: string })
   const [ref, visible] = useInView<HTMLDivElement>(0.45)
   return (
     <div ref={ref} className="border-t border-zinc-300 py-7">
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between gap-4">
         <span className="text-[10px] tracking-[0.35em] text-zinc-500">{n}</span>
         <span
           className="text-right text-[11px] text-zinc-500"
@@ -323,15 +342,71 @@ function CtaRow({
   )
 }
 
+// Plays only while it is on screen. Starts muted, with a sound toggle.
+function FilmBand({ src }: { src: string }) {
+  const [ref, inView] = useInView<HTMLDivElement>(0.35)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [soundOn, setSoundOn] = useState(false)
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (inView) {
+      v.play().catch(() => {})
+    } else {
+      v.pause()
+    }
+  }, [inView])
+
+  const toggleSound = () => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = soundOn
+    setSoundOn(!soundOn)
+  }
+
+  return (
+    <div
+      ref={ref}
+      className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950"
+      style={{ aspectRatio: '16 / 9' }}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+      <span className="absolute bottom-[1.65rem] right-[4.5rem] text-[9px] tracking-[0.25em] text-zinc-300">
+        {soundOn ? 'SOUND ON' : 'TAP FOR SOUND'}
+      </span>
+      <button
+        onClick={toggleSound}
+        aria-label="Toggle sound"
+        className={`absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-black/40 text-white ${!soundOn ? 'sound-pulse' : ''}`}
+      >
+        {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
+      </button>
+    </div>
+  )
+}
+
 export default function AboutPage() {
   const [email, setEmail] = useState('')
-  const yearsOfExperience = new Date().getFullYear() - EXPERIENCE_SINCE
+  const currentYear = new Date().getFullYear()
+  const yearsInBusiness = currentYear - FOUNDED_YEAR
+  const [firstName, ...restName] = OWNER_NAME.split(' ')
+  const ownerHeading = `${firstName} | ${restName.join(' ')}.`
 
   return (
     <main className="bg-black text-white overflow-x-hidden">
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&display=swap');
         body { font-family: 'Inter', sans-serif; }
         .font-display { font-family: 'Cormorant Garamond', serif; }
         @keyframes marquee { to { transform: translateX(-50%); } }
@@ -345,11 +420,17 @@ export default function AboutPage() {
           100% { transform: scaleY(0); transform-origin: bottom; }
         }
         .cue-line { animation: cue 2.2s ease-in-out infinite; }
+        @keyframes pulseRing {
+          0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+          70% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+          100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+        .sound-pulse { animation: pulseRing 2.2s ease-out infinite; }
         @keyframes ghostFloat {
           0%, 100% { transform: translate(-50%, -50%) scale(1); }
           50% { transform: translate(-50%, -53%) scale(1.05); }
         }
-        .ghost-x {
+        .ghost-letter {
           position: absolute; left: 50%; top: 50%;
           font-family: 'Cormorant Garamond', serif;
           font-size: min(95vw, 860px); line-height: 1;
@@ -360,7 +441,7 @@ export default function AboutPage() {
         .cta-fill { transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
         .cta-row:hover .cta-fill { transform: scaleX(1); }
         @media (prefers-reduced-motion: reduce) {
-          .marquee-track, .about-hero-img, .cue-line, .ghost-x { animation: none; }
+          .marquee-track, .about-hero-img, .cue-line, .ghost-letter, .sound-pulse { animation: none; }
         }
       `}</style>
 
@@ -370,7 +451,7 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative h-screen min-h-[620px] w-full overflow-hidden bg-black">
         <img
-          src="/xm-about-hero.jpg"
+          src="/ba-about-hero.jpg"
           alt="British Automotive"
           className="about-hero-img absolute inset-0 h-full w-full object-cover"
         />
@@ -380,15 +461,16 @@ export default function AboutPage() {
         />
 
         <div className="absolute inset-x-0 bottom-0 px-6 pb-24">
-          <LetterReveal text="ABOUT British Automotive" className="mb-5 text-xs tracking-[0.4em] text-zinc-400" />
+          <LetterReveal text="ABOUT BRITISH AUTOMOTIVE" className="mb-5 text-xs tracking-[0.4em] text-zinc-400" />
           <RevealHeading
             as="h1"
-            text="Cars Are Not | Just Objects."
-            className="mb-6 max-w-2xl font-display font-light leading-[1.02] text-[clamp(2.7rem,11vw,6.5rem)]"
+            text="A Reputation | Built Car By Car."
+            className="mb-6 max-w-2xl font-display font-light leading-[1.02]"
+            style={{ fontSize: 'clamp(2.7rem,11vw,6.5rem)' }}
           />
           <Reveal delay={350}>
             <p className="max-w-xs text-sm leading-relaxed text-zinc-300 md:max-w-md">
-              A team of luxury car specialists with {yearsOfExperience} years of international experience, based in Dubai.
+              Serving Egypt&apos;s luxury car enthusiasts since {FOUNDED_YEAR}.
             </p>
           </Reveal>
         </div>
@@ -400,7 +482,7 @@ export default function AboutPage() {
 
         <div className="absolute bottom-0 left-0 right-0 border-t border-white/15 py-3 text-zinc-400">
           <Marquee
-            items={['LUXURY CARS', 'PERFORMANCE', 'ENGINEERING', 'DUBAI']}
+            items={[`SINCE ${FOUNDED_YEAR}`, 'BRITISH AUTOMOTIVE', 'BY ZAKI', 'EGYPT']}
             itemClassName="text-[11px] tracking-[0.4em]"
           />
         </div>
@@ -408,76 +490,79 @@ export default function AboutPage() {
 
       <Wedge from="#000" to="#fff" dir="right" />
 
-      {/* WHITE: TEAM + PHILOSOPHY */}
+      {/* WHITE: STORY + STANDARD */}
       <section className="bg-white px-6 pb-24 pt-10 text-black">
         <div className="mx-auto max-w-5xl">
 
           <Reveal>
             <div className="mb-12 flex items-center gap-4">
-              <span className="text-xs tracking-[0.3em] text-zinc-500">01 / THE TEAM</span>
+              <span className="text-xs tracking-[0.3em] text-zinc-500">01 / OUR STORY</span>
               <span className="h-px flex-1 bg-zinc-300" />
             </div>
           </Reveal>
 
-          <div className="font-display font-light leading-[1.12] text-[clamp(1.8rem,6.6vw,3.8rem)]">
-            <RevealHeading as="h2" text="We are a group of experts" />
+          <div className="font-display font-light leading-[1.12]" style={{ fontSize: 'clamp(1.8rem,6.6vw,3.8rem)' }}>
+            <RevealHeading as="h2" text={`Since ${FOUNDED_YEAR}, one showroom,`} />
             <div style={{ marginLeft: '10%' }}>
-              <RevealHeading as="h3" text="specialized in luxury car sales" wordDelay={60} />
+              <RevealHeading as="h3" text="one name on the door," wordDelay={60} />
             </div>
             <div style={{ marginLeft: '20%' }}>
-              <RevealHeading as="h3" text={`with ${yearsOfExperience} years of international experience.`} wordDelay={50} />
+              <RevealHeading as="h3" text="and a standard we answer for." wordDelay={50} />
             </div>
           </div>
 
           <Reveal delay={100}>
             <div className="mt-16 grid grid-cols-3 border-y border-zinc-300 text-center">
               <div className="border-r border-zinc-300 px-2 py-8">
-                <p className="mb-3 font-display font-light leading-none text-[clamp(2rem,8vw,3.4rem)]">
-                  <CountNumber from={0} to={yearsOfExperience} suffix="+" />
+                <p className="mb-3 font-display font-light leading-none" style={{ fontSize: 'clamp(2rem,8vw,3.4rem)' }}>
+                  <CountNumber from={0} to={yearsInBusiness} suffix="+" />
                 </p>
-                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">YEARS INTERNATIONAL</p>
+                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">YEARS IN BUSINESS</p>
               </div>
               <div className="border-r border-zinc-300 px-2 py-8">
-                <p className="mb-3 font-display font-light leading-none text-[clamp(2rem,8vw,3.4rem)]">
-                  <CountNumber from={0} to={FOLLOWERS_K} suffix="K+" />
+                <p className="mb-3 font-display font-light leading-none" style={{ fontSize: 'clamp(2rem,8vw,3.4rem)' }}>
+                  <CountNumber from={currentYear} to={FOUNDED_YEAR} duration={2200} />
                 </p>
-                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">FOLLOWERS</p>
+                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">ESTABLISHED</p>
               </div>
               <div className="px-2 py-8">
-                <p className="mb-3 font-display font-light leading-none text-[clamp(2rem,8vw,3.4rem)]">DXB</p>
-                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">BASED IN DUBAI</p>
+                <p className="mb-3 pt-2 font-display font-light leading-none" style={{ fontSize: 'clamp(1.5rem,6vw,2.6rem)' }}>
+                  EGYPT
+                </p>
+                <p className="text-[10px] leading-relaxed tracking-[0.25em] text-zinc-500">HOME MARKET</p>
               </div>
             </div>
           </Reveal>
 
           <Reveal className="mb-10 mt-28">
             <div className="flex items-center gap-4">
-              <span className="text-xs tracking-[0.3em] text-zinc-500">02 / PHILOSOPHY</span>
+              <span className="text-xs tracking-[0.3em] text-zinc-500">02 / THE STANDARD</span>
               <span className="h-px flex-1 bg-zinc-300" />
             </div>
           </Reveal>
 
           <RevealHeading
             as="h2"
-            text="Not Assets. | A Way of Life."
-            className="mb-6 font-display font-light leading-[1.05] text-[clamp(2.2rem,9vw,5rem)]"
+            text="A Name Has | To Be Earned."
+            className="mb-6 font-display font-light leading-[1.05]"
+            style={{ fontSize: 'clamp(2.2rem,9vw,5rem)' }}
           />
           <Reveal>
             <p className="mb-14 max-w-md text-sm leading-relaxed text-zinc-600">
-              Cars are not just objects to us. We don&apos;t treat them solely as assets. They are an inseparable part
-              of our lifestyles.
+              Staying in this business for {yearsInBusiness} years is not something we take for granted.
+              It comes down to three things.
             </p>
           </Reveal>
 
           <div>
-            <GiantWord n="01" word="Looks" line="The first thing you notice." />
-            <GiantWord n="02" word="Engineering" line="Why it works the way it does." />
-            <GiantWord n="03" word="Handling" line="How it feels when it matters." />
+            <GiantWord n="01" word="Trust" line="What a name earns, one deal at a time." />
+            <GiantWord n="02" word="Taste" line="An eye for the exceptional." />
+            <GiantWord n="03" word="Time" line={`${yearsInBusiness} years and counting.`} />
           </div>
 
           <div className="mt-20">
             <WipeFrame style={{ aspectRatio: '1280 / 830' }}>
-              <ParallaxImage src="/xm-studio.jpg" alt="British Automotive studio" className="h-full w-full" />
+              <ParallaxImage src="/ba-showroom.jpg" alt="British Automotive showroom" className="h-full w-full" />
             </WipeFrame>
             <WipeFrame
               delay={250}
@@ -491,7 +576,7 @@ export default function AboutPage() {
                 boxShadow: '0 30px 60px -30px rgba(0,0,0,0.35)',
               }}
             >
-              <ParallaxImage src="/xm-detail.jpg" alt="British Automotive detail" className="h-full w-full" />
+              <ParallaxImage src="/ba-detail.jpg" alt="British Automotive detail" className="h-full w-full" />
             </WipeFrame>
           </div>
         </div>
@@ -499,20 +584,85 @@ export default function AboutPage() {
 
       <Wedge from="#fff" to="#000" dir="left" />
 
+      {/* OWNER */}
+      <section className="bg-black px-6 pb-24 pt-10">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <div className="mb-10 flex items-center gap-4 pt-8">
+              <span className="text-xs tracking-[0.3em] text-zinc-500">03 / THE NAME BEHIND IT</span>
+              <span className="h-px flex-1 bg-zinc-800" />
+            </div>
+          </Reveal>
+
+          <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
+            <WipeFrame style={{ aspectRatio: '4 / 5' }}>
+              <ParallaxImage src="/ba-owner.jpg" alt={OWNER_NAME} className="h-full w-full" />
+            </WipeFrame>
+
+            <div>
+              <Reveal>
+                <p className="mb-5 text-[10px] tracking-[0.35em] text-zinc-500">
+                  OWNER{OWNER_TITLE ? ` · ${OWNER_TITLE.toUpperCase()}` : ''}
+                </p>
+              </Reveal>
+              <RevealHeading
+                as="h2"
+                text={ownerHeading}
+                className="mb-8 font-display font-light leading-[1.02]"
+                style={{ fontSize: 'clamp(2.8rem,12vw,6.5rem)' }}
+              />
+              <Reveal delay={150}>
+                <p className="mb-6 font-display text-2xl font-light italic leading-snug text-zinc-200">
+                  The name on the door. The standard behind every car.
+                </p>
+              </Reveal>
+              <Reveal delay={250}>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Since {FOUNDED_YEAR} the showroom has carried its owner&apos;s name: British Automotive by Zaki.
+                  It is a simple idea. When your name is on the door, you do things properly.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FILM */}
+      <section className="bg-black px-6 pb-24">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <div className="mb-10 flex items-center gap-4">
+              <span className="text-xs tracking-[0.3em] text-zinc-500">04 / IN MOTION</span>
+              <span className="h-px flex-1 bg-zinc-800" />
+            </div>
+          </Reveal>
+          <RevealHeading
+            as="h2"
+            text="See it | move."
+            className="mb-10 font-display font-light leading-[1.05]"
+            style={{ fontSize: 'clamp(2.2rem,9vw,5rem)' }}
+          />
+          <Reveal>
+            <FilmBand src="/ba-film.mp4" />
+          </Reveal>
+        </div>
+      </section>
+
       {/* WORK WITH US */}
-      <section className="relative overflow-hidden bg-black px-6 pb-28 pt-10">
-        <div className="ghost-x" aria-hidden>X</div>
+      <section className="relative overflow-hidden border-t border-zinc-900 bg-black px-6 pb-28 pt-10">
+        <div className="ghost-letter" aria-hidden>B</div>
         <div className="relative mx-auto max-w-5xl">
           <Reveal>
             <div className="mb-10 flex items-center gap-4 pt-8">
-              <span className="text-xs tracking-[0.3em] text-zinc-500">03 / WORK WITH US</span>
+              <span className="text-xs tracking-[0.3em] text-zinc-500">05 / WORK WITH US</span>
               <span className="h-px flex-1 bg-zinc-800" />
             </div>
           </Reveal>
           <RevealHeading
             as="h2"
             text="Find the one | that moves you."
-            className="mb-14 font-display font-light leading-[1.05] text-[clamp(2.4rem,10vw,6rem)]"
+            className="mb-14 font-display font-light leading-[1.05]"
+            style={{ fontSize: 'clamp(2.4rem,10vw,6rem)' }}
           />
           <Reveal>
             <CtaRow n="01" label="BUY" title="Explore the Inventory" href="/inventory" />
