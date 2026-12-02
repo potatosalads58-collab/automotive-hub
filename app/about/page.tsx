@@ -451,7 +451,7 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative h-screen min-h-[620px] w-full overflow-hidden bg-black">
         <video
-          ref={videoRef}
+        
           autoPlay
           muted
           playsInline
