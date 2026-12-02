@@ -15,23 +15,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "X Motors",
-  description: "Dubai's destination for exceptional automobiles.",
+  title: "British Automotive By Zaki",
+  description: "Egypt's destination for exceptional automobiles.",
   icons: {
     icon: "/X-Motors-Logo.png", // أو المسار بتاع الأيقونة عندك جوه public
   },
   openGraph: {
-    title: "X Motors",
-    description: "Dubai's destination for exceptional automobiles.",
-    url: "https://xmotors-ae.vercel.app/",
-    siteName: "X Motors",
+    title: "British Automotive By Zaki",
+    description: "Egypt's destination for exceptional automobiles.",
+    url: "https://british-automotive.vercel.app/",
+    siteName: "British Automotive",
     type: "website",
     images: [
       {
-        url: "https://xmotors-ae.vercel.app/og-image.jpg",
+        url: "https://british-automotive.vercel.app/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "X Motors",
+        alt: "British Automotive",
       },
     ],
   },

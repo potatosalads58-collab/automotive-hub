@@ -371,7 +371,7 @@ export default function AboutPage() {
       <section className="relative h-screen min-h-[620px] w-full overflow-hidden bg-black">
         <img
           src="/xm-about-hero.jpg"
-          alt="X Motors"
+          alt="British Automotive"
           className="about-hero-img absolute inset-0 h-full w-full object-cover"
         />
         <div
@@ -380,7 +380,7 @@ export default function AboutPage() {
         />
 
         <div className="absolute inset-x-0 bottom-0 px-6 pb-24">
-          <LetterReveal text="ABOUT X MOTORS" className="mb-5 text-xs tracking-[0.4em] text-zinc-400" />
+          <LetterReveal text="ABOUT British Automotive" className="mb-5 text-xs tracking-[0.4em] text-zinc-400" />
           <RevealHeading
             as="h1"
             text="Cars Are Not | Just Objects."
@@ -477,7 +477,7 @@ export default function AboutPage() {
 
           <div className="mt-20">
             <WipeFrame style={{ aspectRatio: '1280 / 830' }}>
-              <ParallaxImage src="/xm-studio.jpg" alt="X Motors studio" className="h-full w-full" />
+              <ParallaxImage src="/xm-studio.jpg" alt="British Automotive studio" className="h-full w-full" />
             </WipeFrame>
             <WipeFrame
               delay={250}
@@ -491,7 +491,7 @@ export default function AboutPage() {
                 boxShadow: '0 30px 60px -30px rgba(0,0,0,0.35)',
               }}
             >
-              <ParallaxImage src="/xm-detail.jpg" alt="X Motors detail" className="h-full w-full" />
+              <ParallaxImage src="/xm-detail.jpg" alt="British Automotive detail" className="h-full w-full" />
             </WipeFrame>
           </div>
         </div>

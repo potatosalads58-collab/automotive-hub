@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from 'react'
 import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 
-const PHONE = '+971567411888'
+const PHONE = '+201090000070'
 
 function RevealOnScroll({ children, index = 0 }: { children: React.ReactNode; index?: number }) {
   const ref = useRef<HTMLDivElement>(null)
