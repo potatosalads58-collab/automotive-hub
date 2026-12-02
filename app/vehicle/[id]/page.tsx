@@ -250,36 +250,36 @@ const shareLinks = {
         <div className="h-screen flex items-center justify-center text-zinc-600 text-sm">Car not found.</div>
       ) : (
         <>
-          {/* IMAGE CAROUSEL - 1:1 */}
-          <section className="relative w-full aspect-auto overflow-hidden bg-zinc-950">
-            {images.length > 0 && (
-              <img
-                key={imgIndex}
-                src={urlFor(images[imgIndex]).width(1200).height(1200).url()}
-                alt={car.title}
-                className="w-full h-full object-cover"
-                style={{ animation: 'fadeUp 0.6s ease' }}
-              />
-            )}
-            {images.length > 1 && (
-              <>
-                <button onClick={prevImg} aria-label="Previous"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 border border-white/20 text-white">
-                  <ChevronIcon direction="left" />
-                </button>
-                <button onClick={nextImg} aria-label="Next"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 border border-white/20 text-white">
-                  <ChevronIcon direction="right" />
-                </button>
-                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
-                  {images.map((_, i) => (
-                    <button key={i} onClick={() => setImgIndex(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${i === imgIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/30'}`} />
-                  ))}
-                </div>
-              </>
-            )}
-          </section>
+          {/* IMAGE CAROUSEL */}
+<section className="relative w-full aspect-auto overflow-hidden bg-zinc-950">
+  {images.length > 0 && (
+    <img
+      key={imgIndex}
+      src={urlFor(images[imgIndex]).width(1200).fit('max').url()}
+      alt={car.title}
+      className="w-full h-auto object-contain"
+      style={{ animation: 'fadeUp 0.6s ease' }}
+    />
+  )}
+  {images.length > 1 && (
+    <>
+      <button onClick={prevImg} aria-label="Previous"
+        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 border border-white/20 text-white">
+        <ChevronIcon direction="left" />
+      </button>
+      <button onClick={nextImg} aria-label="Next"
+        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 border border-white/20 text-white">
+        <ChevronIcon direction="right" />
+      </button>
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
+        {images.map((_, i) => (
+          <button key={i} onClick={() => setImgIndex(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${i === imgIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/30'}`} />
+        ))}
+      </div>
+    </>
+  )}
+</section>
 
           {/* TITLE */}
           <RevealOnScroll>
