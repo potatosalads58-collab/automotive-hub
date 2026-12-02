@@ -3,12 +3,12 @@ import { useEffect, useState, useRef } from 'react'
 import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 
-const PHONE = '+971567411888'
-const PHONE_DISPLAY = '+971567411888'
-const EMAIL = 'info@xmotors.me'
-const INSTAGRAM_URL = 'https://instagram.com/xmotors.me'
-const THREADS_URL = 'https://www.threads.net/@xmotors.me'
-const FACEBOOK_URL = 'https://www.facebook.com/'
+const PHONE = '+201090000070'
+const PHONE_DISPLAY = '01090000070'
+const EMAIL = 'info@british-automotive'
+const INSTAGRAM_URL = 'https://instagram.com/british.automotive'
+const THREADS_URL = 'https://www.threads.net/@british.automotive'
+const FACEBOOK_URL = 'https://www.facebook.com/BritishautomotiveByZAKI'
 
 function AnimatedTitle({ text }: { text: string }) {
   return (
@@ -263,7 +263,7 @@ export default function ContactPage() {
             <div>
               <label className="text-[10px] tracking-[0.3em] text-zinc-500 mb-2 block">PHONE NUMBER*</label>
               <input required value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                className="field-input w-full bg-transparent border-b border-zinc-700 text-white text-sm py-2.5 focus:outline-none focus:border-white placeholder:text-zinc-600" placeholder="+971234567899" />
+                className="field-input w-full bg-transparent border-b border-zinc-700 text-white text-sm py-2.5 focus:outline-none focus:border-white placeholder:text-zinc-600" placeholder="+201090000070" />
             </div>
             <div>
               <label className="text-[10px] tracking-[0.3em] text-zinc-500 mb-2 block">MESSAGE</label>
@@ -278,27 +278,33 @@ export default function ContactPage() {
         </RevealOnScroll>
       </section>
 
-      {/* LOCATION - dark themed map */}
-      <section id="location" className="px-6 pb-16">
-        <RevealOnScroll index={3}>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-px bg-white" />
-            <p className="text-xs tracking-[0.4em] text-zinc-400">FIND US</p>
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-zinc-800" style={{ aspectRatio: '4/3' }}>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d225.73135425939418!2d55.224530741488074!3d25.14577503263389!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b8b1a0189d1%3A0x1423911debf6795a!2sX%20MOTORS!5e0!3m2!1sen!2seg!4v1793909059999!5m2!1sen!2seg"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              className="map-dark"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-        </RevealOnScroll>
-      </section>
+      
+{/* LOCATION - dark themed map */}
+<section id="location" className="px-6 pb-16">
+  <RevealOnScroll index={3}>
+    <div className="flex items-center gap-3 mb-6">
+      <div className="w-8 h-px bg-white" />
+      <p className="text-xs tracking-[0.4em] text-zinc-400">FIND US</p>
+    </div>
+
+    <div
+      className="rounded-2xl overflow-hidden border border-zinc-800"
+      style={{ aspectRatio: '16/9' }}
+    >
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.376881707719!2d31.475126611890826!3d30.026043719336375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458232e41edecdd%3A0x52c25cddfabefc2b!2sBritish%20Automotive%20(%20Exotic%20Car%E2%80%99s%20BY%20ZAKI%20)!5e0!3m2!1sen!2seg!4v1796208440722!5m2!1sen!2seg"
+        width="100%"
+        height="100%"
+        style={{ border: 0 }}
+        className="map-dark"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  </RevealOnScroll>
+</section>
+
       
       <Footer />
 

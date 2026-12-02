@@ -178,7 +178,7 @@ export default function SellYourCarPage() {
       `New Sell Your Car submission:\n\n` +
       `${details.make} ${details.model} (${details.year})\n` +
       `Odometer: ${details.odometer} km\nVIN: ${details.vin}\nEngine: ${details.engine}\n` +
-      `Transmission: ${details.transmission}\nAsking Price: AED ${details.price}\n\n` +
+      `Transmission: ${details.transmission}\nAsking Price: EGP ${details.price}\n\n` +
       `${details.description}\n\n` +
       `Photos: ${exterior.length} exterior, ${interior.length} interior, 2 license\n\n` +
       `Contact: ${contact.name} · ${contact.phone} · ${contact.email}`
@@ -338,7 +338,7 @@ export default function SellYourCarPage() {
             <div>
               <label className="text-[10px] tracking-[0.3em] text-zinc-500 mb-2 block">ASKING PRICE (EGP)*</label>
               <input required type="number" value={details.price} onChange={e => setDetails(d => ({ ...d, price: e.target.value }))}
-                className="field-input w-full bg-transparent border-b border-zinc-700 text-white text-sm py-2.5 focus:outline-none focus:border-white placeholder:text-zinc-600" placeholder="AED 3,000,000" />
+                className="field-input w-full bg-transparent border-b border-zinc-700 text-white text-sm py-2.5 focus:outline-none focus:border-white placeholder:text-zinc-600" placeholder="EGP 9,000,000" />
             </div>
 
             <div>
