@@ -45,13 +45,13 @@ const instagramPosts: InstagramPost[] = [
     likes: 220,
     comments: 4,
     date: "NOV 6",
-    caption: "▪️BRAND : Lamborghini Huracán EVO Spyder
+    caption: `▪️BRAND : Lamborghini Huracán EVO Spyder
 ▪️M/Y : 2021
 ▪️MILEAGE : 1700 KM 
 ▪️EXTERIOR COLOR : Arancio Anthaeus
 ▪️INTERIOR COLOR : Nero Ade
 
-📍HEAD OFFICE : BUILDING 332 , ROAD 90 , SECTOR 2 , 5TH SETTLMENT , NEW CAIRO , EGYPT",
+📍HEAD OFFICE : BUILDING 332 , ROAD 90 , SECTOR 2 , 5TH SETTLMENT , NEW CAIRO , EGYPT`,
     url: "https://www.instagram.com/p/DfZe36kCCxL/",
   },
   {
@@ -59,7 +59,7 @@ const instagramPosts: InstagramPost[] = [
     likes: 8240,
     comments: 20,
     date: "SEP 20",
-    caption: "The only Ferrari 849 Testarossa in Egypt has officially made its iconic return. 🇪🇬🔥
+    caption: `The only Ferrari 849 Testarossa in Egypt has officially made its iconic return. 🇪🇬🔥
 
 ​This one-of-one masterpiece is a full carbon fiber legend—crafted with carbon inside and out.
 
@@ -67,7 +67,7 @@ Painted in Ferrari’s signature Rosso Fiammante exterior, the interior boasts a
 
 ​There’s nothing like it on Egyptian roads. The beast is back where it belongs. 🏎️💨
 
-​📍 Come see it in person at the ultimate home for automotive excellence: British Automotive by Zaki.",
+​📍 Come see it in person at the ultimate home for automotive excellence: British Automotive by Zaki.`,
     url: "https://www.instagram.com/p/Ddg1AohiAnX/",
   },
   {
