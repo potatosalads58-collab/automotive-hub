@@ -285,7 +285,7 @@ const shareLinks = {
           <RevealOnScroll>
             <section className="px-6 pt-8 pb-4">
               <p className="text-xs tracking-[0.4em] text-zinc-500 mb-3">
-                {car.year ? `${car.year}` : ''}{car.year && car.mileage ? ' · ' : ''}{car.mileage ? `${car.mileage.toLocaleString()} KM` : ''}
+              
               </p>
               <AnimatedTitle text={car.title} />
               {car.price && (
