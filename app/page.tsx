@@ -17,8 +17,8 @@ const quickLinks = [
 ]
 
 const showcase = [
-  { n: '01', title: 'Supercars', line: 'Icons that earned their reputation.', img: '/BritishAuto-super.jpg' },
-  { n: '02', title: 'sportcars', line: 'The extreme end of what is possible.', img: '/BritishAuto-sports.jpg' },
+  { n: '01', title: 'Supercars', line: 'Pushing the limits of performance.', img: '/BritishAuto-super.jpg' },
+  { n: '02', title: 'sportcars', line: 'The thrill of driving, in its purest form.', img: '/BritishAuto-sports.jpg' },
   { n: '03', title: 'Luxury', line: 'Refinement, without compromise.', img: '/BritishAuto-luxury.jpg' },
 ]
 
@@ -36,6 +36,7 @@ type InstagramPost = {
   comments: number
   date: string
   caption: string
+  URL: string
 }
 
 const instagramPosts: InstagramPost[] = [
@@ -45,6 +46,7 @@ const instagramPosts: InstagramPost[] = [
     comments: 51,
     date: "3 NOV",
     caption: "Aston Martin Valkyrie: There are hypercars, and then there is the Aston Martin Valkyrie. Born from the mind of Formula 1 design genius Adrian Newey, the Valkyrie is perhaps the closest a road-legal machine has come to capturing the engineering philosophy of a modern prototype racer.",
+    url: "",
   },
   {
     images: ["/instagram/post-2.jpg"],
@@ -52,6 +54,7 @@ const instagramPosts: InstagramPost[] = [
     comments: 20,
     date: "13 DEC 2025",
     caption: "𝗧𝗵𝗲 𝗟𝗮𝗺𝗯𝗼𝗿𝗴𝗵𝗶𝗻𝗶 𝗗𝗶𝗮𝗯𝗹𝗼 𝗩𝗧 𝟲.𝟬 : 𝗙𝗶𝗻𝗮𝗹 𝗮𝗻𝗱 𝗮𝗿𝗴𝘂𝗮𝗯𝗹𝘆 𝗯𝗲𝘀𝘁 𝘃𝗲𝗿𝘀𝗶𝗼𝗻 𝗼𝗳 𝗟𝗮𝗺𝗯𝗼’𝘀 𝗗𝗲𝘃𝗶𝗹𝗶𝘀𝗵 𝗩-𝟭𝟮 𝗪𝗲𝗱𝗴𝗲",
+    url: "",
   },
   {
     images: ["/instagram/post-3.jpg"],
@@ -59,6 +62,7 @@ const instagramPosts: InstagramPost[] = [
     comments: 4,
     date: "",
     caption: "𝐓𝐡𝐞 𝐀𝐫𝐭 𝐨𝐟 𝐒𝐮𝐛𝐭𝐥𝐞𝐭𝐲. Porsche 911 GT3 Touring: All the precision of a GT3, without the need to announce it.",
+    url: "",
   },
   {
     images: ["/instagram/post-4.jpg"],
@@ -66,6 +70,8 @@ const instagramPosts: InstagramPost[] = [
     comments: 26,
     date: "11 JAN",
     caption: "𝐓𝐰𝐨 𝐓𝐢𝐦𝐞𝐥𝐞𝐬𝐬 𝐈𝐜𝐨𝐧𝐬 When the Mercedes McLaren SLR was launch in 2004, it rocked the hypercar world with its F1 inspired looks and usable approach to a hypercar. With over two decades of grandeur later, it has become a timeless icon, surprisingly comfortable and with its hyper GT attitude it continues to be as good as it was in cross continental travels as it is to look at. And what a looker it is! These two well kept Icons are available at British Automotive for viewing & sale. DM to get in touch with us.",
+    url: "",
+  
   },
   {
     images: ["/instagram/post-5.jpg"],
@@ -73,6 +79,7 @@ const instagramPosts: InstagramPost[] = [
     comments: 26,
     date: "14 JUN 2025",
     caption: "The Chiron represents a last gasp for Bugatti’s quad-turbo W16 formula, and its astonishing numbers are only half the story. These Two models represent two polar opposites of Chiron lineup.",
+  url: "",
   },
   {
     images: ["/instagram/post-6.jpg"],
@@ -80,6 +87,7 @@ const instagramPosts: InstagramPost[] = [
     comments: 16,
     date: "9 MAY",
     caption: "Some machines are built for the road, but others are born to dominate the track.",
+    url: "",
   },
 ]
 
@@ -454,6 +462,15 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
           <div className="leading-tight">
             <p className="text-white text-sm font-medium">british.automotive</p>
           </div>
+           <a
+    href={post.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="View original Instagram post"
+    className="ml-auto w-9 h-9 flex items-center justify-center rounded-full text-white hover:bg-white/10 transition-colors"
+  >
+    <ExternalLinkIcon size={20} />
+  </a>
         </div>
         <p className="px-5 pt-4 text-zinc-400 text-sm leading-relaxed whitespace-pre-line">{post.caption}</p>
         <div className="flex items-center gap-5 px-5 py-5 mt-2 border-t border-zinc-800 text-zinc-400">
@@ -631,9 +648,9 @@ export default function Home() {
             />
             <Reveal delay={150}>
               <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-zinc-600">
-                From timeless supercar icons to the newest hypercars and refined luxury, every car on our floor
-                is chosen by people who have spent {yearsOfExperience} years in this world. We know what to look for.
-                And what to walk away from.
+               From high-performance supercars to the latest sports cars and refined luxury automobiles, every car on our floor
+                is carefully selected by people with 26 years of experience in the automotive world. We know what to look for.
+                 And what to walk away from.
               </p>
             </Reveal>
           </div>
