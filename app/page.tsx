@@ -72,11 +72,27 @@ Painted in Ferrari’s signature Rosso Fiammante exterior, the interior boasts a
   },
   {
     images: ["/instagram/post-3.jpg"],
-    likes: 397,
-    comments: 4,
-    date: "",
-    caption: "𝐓𝐡𝐞 𝐀𝐫𝐭 𝐨𝐟 𝐒𝐮𝐛𝐭𝐥𝐞𝐭𝐲. Porsche 911 GT3 Touring: All the precision of a GT3, without the need to announce it.",
-    url: "",
+    likes: 761,
+    comments: 3,
+    date: "JUN 26",
+    caption: `Dual Darkness, Vibrant Souls. 🖤🩵
+
+​Two masterpieces, one iconic vision.
+
+On the outside, both command the streets in breathtaking Black Diamond. Inside, they break the rules with a striking, bespoke Tiffany interior.
+
+​1️⃣ The 2025 Cullinan Black Badge with 5000 km is the ultimate expression of dark, unfiltered V12 luxury.
+
+2️⃣ The brand new 2025 Spectre is the quiet, electrifying future of Rolls-Royce excellence in its classic Silver Badge glory.
+
+​From the twin-turbo power of the Black Badge to the silent majesty of the Spectre, this is how you define presence.
+
+📍HEAD OFFICE : BUILDING 332 , ROAD 90 , SECTOR 2 , 5TH SETTLMENT , NEW CAIRO , EGYPT
+
+📞 : 01090000070
+
+#RR #ROLLSROYCE #rrghost #rrghostewb #mozaki`,
+    url: "https://www.instagram.com/p/DaC_5uLiKoI",
   },
   {
     images: ["/instagram/post-4.jpg"],
@@ -89,19 +105,44 @@ Painted in Ferrari’s signature Rosso Fiammante exterior, the interior boasts a
   },
   {
     images: ["/instagram/post-5.jpg"],
-    likes: 2600,
-    comments: 26,
-    date: "14 JUN 2025",
-    caption: "The Chiron represents a last gasp for Bugatti’s quad-turbo W16 formula, and its astonishing numbers are only half the story. These Two models represent two polar opposites of Chiron lineup.",
-  url: "",
+    likes: 231,
+    comments: 3,
+    date: "AUG 31",
+    caption: `Where performance meets poetry. ✨
+
+🔵 ​THE BRAND NEW 2025 bespoke [ BRABUS X CARLEX ] Masterpiece .
+
+The stealthy Nardo Grey exterior hints at its power, but the Custom Blue Interior is the real show-stopper 👌🏼
+
+Finish it off with the Starlight Headliner driving under the shotting stars, every single night 💫
+
+- ​EXTERIOR : NARDO GREY
+- ​TUNING : BRABUS Kit & Wheels
+- ​INTERIOR : BESPOKE CARLEX BLUE LEATHER
+- ​DETAILW: SHOTTING STARS HEADLINER
+- KM : 3700
+​
+
+#Brabus #Gwagon #BrabusG63 #mozaki #britishautomotive`,
+  url: "https://www.instagram.com/p/DctEVb2CJlj",
   },
   {
     images: ["/instagram/post-6.jpg"],
-    likes: 309,
-    comments: 16,
-    date: "9 MAY",
-    caption: "Some machines are built for the road, but others are born to dominate the track.",
-    url: "",
+    likes: 113,
+    comments: 1,
+    date: "MAY 9",
+    caption: `The first private jet on 4 wheels in Egypt! ✈️🇪🇬
+
+This isn't just a normal V300 EXTRA LONG Mercedes ; it's a fully customized masterpiece.
+
+We’ve redesigned the entire interior to match world-class luxury standards.
+
+Check it out for yourself!
+
+📍HEAD OFFICE : BUILDING 332 , ROAD 90 , SECTOR 2 , 5TH SETTLMENT , NEW CAIRO , EGYPT
+
+📞 : 01090000070`,
+    url: "https://www.instagram.com/p/DYHjWgSiO1p/",
   },
 ]
 
