@@ -14,8 +14,8 @@ const CAR_MAKES = [
   'Volkswagen', 'Volvo', 'Other',
 ]
 
-const PHONE = '+971567411888'
-const WA_NUMBER =  PHONE
+const PHONE = '01090000070';
+const WA_NUMBER = '2' + PHONE.slice(1);
 
 function AnimatedTitle({ text }: { text: string }) {
   return (
