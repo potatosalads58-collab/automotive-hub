@@ -42,19 +42,33 @@ type InstagramPost = {
 const instagramPosts: InstagramPost[] = [
   {
     images: ["/instagram/post-1.jpg"],
-    likes: 11800,
-    comments: 51,
-    date: "3 NOV",
-    caption: "Aston Martin Valkyrie: There are hypercars, and then there is the Aston Martin Valkyrie. Born from the mind of Formula 1 design genius Adrian Newey, the Valkyrie is perhaps the closest a road-legal machine has come to capturing the engineering philosophy of a modern prototype racer.",
-    url: "",
+    likes: 220,
+    comments: 4,
+    date: "NOV 6",
+    caption: "▪️BRAND : Lamborghini Huracán EVO Spyder
+▪️M/Y : 2021
+▪️MILEAGE : 1700 KM 
+▪️EXTERIOR COLOR : Arancio Anthaeus
+▪️INTERIOR COLOR : Nero Ade
+
+📍HEAD OFFICE : BUILDING 332 , ROAD 90 , SECTOR 2 , 5TH SETTLMENT , NEW CAIRO , EGYPT",
+    url: "https://www.instagram.com/p/DfZe36kCCxL/",
   },
   {
     images: ["/instagram/post-2.jpg"],
     likes: 8240,
     comments: 20,
-    date: "13 DEC 2025",
-    caption: "𝗧𝗵𝗲 𝗟𝗮𝗺𝗯𝗼𝗿𝗴𝗵𝗶𝗻𝗶 𝗗𝗶𝗮𝗯𝗹𝗼 𝗩𝗧 𝟲.𝟬 : 𝗙𝗶𝗻𝗮𝗹 𝗮𝗻𝗱 𝗮𝗿𝗴𝘂𝗮𝗯𝗹𝘆 𝗯𝗲𝘀𝘁 𝘃𝗲𝗿𝘀𝗶𝗼𝗻 𝗼𝗳 𝗟𝗮𝗺𝗯𝗼’𝘀 𝗗𝗲𝘃𝗶𝗹𝗶𝘀𝗵 𝗩-𝟭𝟮 𝗪𝗲𝗱𝗴𝗲",
-    url: "",
+    date: "SEP 20",
+    caption: "The only Ferrari 849 Testarossa in Egypt has officially made its iconic return. 🇪🇬🔥
+
+​This one-of-one masterpiece is a full carbon fiber legend—crafted with carbon inside and out.
+
+Painted in Ferrari’s signature Rosso Fiammante exterior, the interior boasts a striking royal blue Alcantara Blu Medio finish seamlessly blended with mesmerizing carbon fiber accents. 🔴🔵
+
+​There’s nothing like it on Egyptian roads. The beast is back where it belongs. 🏎️💨
+
+​📍 Come see it in person at the ultimate home for automotive excellence: British Automotive by Zaki.",
+    url: "https://www.instagram.com/p/Ddg1AohiAnX/",
   },
   {
     images: ["/instagram/post-3.jpg"],
