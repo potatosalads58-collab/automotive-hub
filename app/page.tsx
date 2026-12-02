@@ -469,7 +469,21 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
     aria-label="View original Instagram post"
     className="ml-auto w-9 h-9 flex items-center justify-center rounded-full text-white hover:bg-white/10 transition-colors"
   >
-    <ExternalLinkIcon size={20} />
+    <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="1.8"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+>
+  <path d="M13 5h6v6" />
+  <path d="M19 5l-9 9" />
+  <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+</svg>
   </a>
         </div>
         <p className="px-5 pt-4 text-zinc-400 text-sm leading-relaxed whitespace-pre-line">{post.caption}</p>
