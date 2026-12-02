@@ -16,7 +16,7 @@ const FOUNDED_YEAR = 2000
 const OWNER_NAME = 'Mohamed Zaki'
 // Optional line next to "OWNER". Leave empty to hide it.
 // Only add an official title with the owner's approval and his exact wording.
-const OWNER_TITLE = ''
+const OWNER_TITLE: string = ''
 
 function SoundOnIcon() {
   return (
@@ -450,11 +450,16 @@ export default function AboutPage() {
 
       {/* HERO */}
       <section className="relative h-screen min-h-[620px] w-full overflow-hidden bg-black">
-        <img
-          src="/ba-about-hero.jpg"
-          alt="British Automotive"
-          className="about-hero-img absolute inset-0 h-full w-full object-cover"
-        />
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          playsInline
+          onEnded={() => setVideoEnded(true)}
+          className={`hero-video-zoom absolute inset-0 w-full h-full object-cover object-center z-0 transition-[filter] duration-700 ${videoEnded ? 'blur-md' : ''}`}
+        >
+          <source src="/about-hero.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0"
           style={{ backgroundImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.25) 100%)' }}

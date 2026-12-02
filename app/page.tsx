@@ -5,8 +5,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { urlFor } from '../sanity/lib/imageUrl'
 
-const INSTAGRAM_URL = 'https://instagram.com/xmotors.me'
-const CURRENCY = 'AED'
+const INSTAGRAM_URL = 'https://instagram.com/british.automotive'
+const CURRENCY = 'EGP'
 const EXPERIENCE_SINCE = 2000
 const FOUNDED_YEAR = 2000
 const FOLLOWERS_K = 55
@@ -65,7 +65,7 @@ const instagramPosts: InstagramPost[] = [
     likes: 6602,
     comments: 26,
     date: "11 JAN",
-    caption: "𝐓𝐰𝐨 𝐓𝐢𝐦𝐞𝐥𝐞𝐬𝐬 𝐈𝐜𝐨𝐧𝐬 When the Mercedes McLaren SLR was launch in 2004, it rocked the hypercar world with its F1 inspired looks and usable approach to a hypercar. With over two decades of grandeur later, it has become a timeless icon, surprisingly comfortable and with its hyper GT attitude it continues to be as good as it was in cross continental travels as it is to look at. And what a looker it is! These two well kept Icons are available at X Motors for viewing & sale. DM to get in touch with us.",
+    caption: "𝐓𝐰𝐨 𝐓𝐢𝐦𝐞𝐥𝐞𝐬𝐬 𝐈𝐜𝐨𝐧𝐬 When the Mercedes McLaren SLR was launch in 2004, it rocked the hypercar world with its F1 inspired looks and usable approach to a hypercar. With over two decades of grandeur later, it has become a timeless icon, surprisingly comfortable and with its hyper GT attitude it continues to be as good as it was in cross continental travels as it is to look at. And what a looker it is! These two well kept Icons are available at British Automotive for viewing & sale. DM to get in touch with us.",
   },
   {
     images: ["/instagram/post-5.jpg"],
@@ -432,7 +432,7 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
       <div className="relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto bg-zinc-900 rounded-2xl border border-zinc-800" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center bg-black/60 border border-zinc-700 text-white hover:bg-black transition-colors">✕</button>
         <div className="relative bg-black">
-          <img src={post.images[imgIndex]} alt="X Motors" className="w-full max-h-[55vh] object-cover" />
+          <img src={post.images[imgIndex]} alt="British Automotive" className="w-full max-h-[55vh] object-cover" />
           {post.images.length > 1 && (
             <>
               <button onClick={prev} aria-label="Previous" className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center bg-black/60 border border-zinc-700 text-white">
@@ -452,7 +452,7 @@ function InstagramModal({ post, onClose }: { post: InstagramPost; onClose: () =>
         <div className="flex items-center gap-3 px-5 pt-5">
           <img src="/instagram/logo-full-bg.png" alt="British Automotive" className="w-9 h-9 object-contain rounded-full" />
           <div className="leading-tight">
-            <p className="text-white text-sm font-medium">xmotors.me</p>
+            <p className="text-white text-sm font-medium">british.automotive</p>
           </div>
         </div>
         <p className="px-5 pt-4 text-zinc-400 text-sm leading-relaxed whitespace-pre-line">{post.caption}</p>
@@ -777,7 +777,7 @@ export default function Home() {
                     {news.img ? (
                       <img src={news.img} alt={news.title} className="w-full h-full object-cover" />
                     ) : (
-                      <span>X Motors</span>
+                      <span>British Automotive</span>
                     )}
                   </div>
                   <div className="p-4">
@@ -803,11 +803,11 @@ export default function Home() {
       <section className="bg-black py-16 px-6 border-t border-zinc-900">
         <div className="text-center mb-10">
           <LetterReveal text="STAY CONNECTED" className="mb-3 text-xs tracking-[0.4em] text-zinc-500" />
-          <RevealHeading as="h2" text="X Motors on Instagram" className="mb-4 font-display text-3xl font-light" />
+          <RevealHeading as="h2" text="British Automotive on Instagram" className="mb-4 font-display text-3xl font-light" />
           <p className="mb-3 text-sm text-zinc-500">{FOLLOWERS_K}K+ enthusiasts follow the journey.</p>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"
             className="text-white text-sm tracking-widest hover:text-zinc-400 transition-colors duration-300">
-            @xmotors.me
+            @british.automotive
           </a>
         </div>
 
