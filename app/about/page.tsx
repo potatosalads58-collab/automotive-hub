@@ -455,7 +455,7 @@ export default function AboutPage() {
           autoPlay
           muted
           playsInline
-          onEnded={() => setVideoEnded(true)}
+          
           className={`hero-video-zoom absolute inset-0 w-full h-full object-cover object-center z-0 transition-[filter] duration-700 ${videoEnded ? 'blur-md' : ''}`}
         >
           <source src="/about-hero.mp4" type="video/mp4" />
