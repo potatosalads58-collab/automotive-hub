@@ -11,7 +11,7 @@ import Footer from '@/components/Footer'
   /ba-owner.jpg        portrait of the owner, ideally 4:5
   /ba-film.mp4         the cinematic film (for example the Rolls-Royce ad)
 */
-
+ const [videoEnded, setVideoEnded] = useState(false)
 const FOUNDED_YEAR = 2000
 const OWNER_NAME = 'Mohamed Zaki'
 // Optional line next to "OWNER". Leave empty to hide it.
@@ -455,7 +455,7 @@ export default function AboutPage() {
           autoPlay
           muted
           playsInline
-          
+          onEnded={() => setVideoEnded(true)}
           className={`hero-video-zoom absolute inset-0 w-full h-full object-cover object-center z-0 transition-[filter] duration-700 ${videoEnded ? 'blur-md' : ''}`}
         >
           <source src="/about-hero.mp4" type="video/mp4" />
