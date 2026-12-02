@@ -136,11 +136,19 @@ export default function AskAI() {
       `}</style>
 
       {!open && (
-  <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[80] flex items-center">
-    {/* Purely visual — never intercepts touches, doesn't widen the hit area */}
-    <span className="hint-label text-[9px] tracking-[0.2em] text-zinc-400 whitespace-nowrap mr-2 pointer-events-none">
-      pull to ask ai
-    </span>
+  <div className="fixed right-0 top-1/2 -translate-y-1/2 z-[80] flex items-center pointer-events-none">
+     {/* مش هيمسك أي لمسة أو كليك خالص */}
+         <span className="hint-label text-[9px] tracking-[0.2em] text-zinc-400 whitespace-nowrap mr-2">
+           pull to ask ai
+       </span>
+
+    {/* ده بس اللي يستقبل اللمس والسحب */}
+    <div
+      className="hint-bar pointer-events-auto ..."
+      // باقي الـ props والـ handlers بتاعتك هنا
+    />
+  </div>
+)}
 
     {/* The only real touch/drag target — tight to the edge */}
     <button
