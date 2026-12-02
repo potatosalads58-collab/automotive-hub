@@ -251,7 +251,7 @@ const shareLinks = {
       ) : (
         <>
           {/* IMAGE CAROUSEL - 1:1 */}
-          <section className="relative w-full aspect-square overflow-hidden bg-zinc-950">
+          <section className="relative w-full aspect-auto overflow-hidden bg-zinc-950">
             {images.length > 0 && (
               <img
                 key={imgIndex}

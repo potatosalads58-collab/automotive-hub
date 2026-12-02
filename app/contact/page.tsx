@@ -210,7 +210,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-zinc-500 text-[10px] tracking-widest mb-1">SHOWROOM HOURS</p>
-                <p className="text-white text-base">11:00 AM — 8:00 PM, Everyday</p>
+                <p className="text-white text-base">11:00 AM — 12:00 AM, Everyday</p>
               </div>
             </div>
           </div>

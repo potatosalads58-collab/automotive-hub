@@ -1,9 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
 
-const INSTAGRAM_URL = 'https://instagram.com/xmotors.me'
-const THREADS_URL = 'https://www.threads.net/@xmotors.me'
-const FACEBOOK_URL = 'https://www.facebook.com/xmotors.me'
+const INSTAGRAM_URL = 'https://instagram.com/british.automotive'
+const THREADS_URL = 'https://www.threads.net/@british.automotive'
+const FACEBOOK_URL = 'https://www.facebook.com/BritishautomotiveByZAKI'
 
 const NAV_LINKS = [
   { label: 'Inventory', href: '/inventory' },
