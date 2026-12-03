@@ -51,7 +51,7 @@ function LinkIcon() {
   )
 }
 
-const PHONE = '+971567411888'
+const PHONE = '+201090000070'
 const WA_NUMBER = PHONE
 
 function AnimatedTitle({ text }: { text: string }) {
