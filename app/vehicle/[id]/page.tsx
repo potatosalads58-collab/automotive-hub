@@ -452,7 +452,7 @@ const shareLinks = {
                 <label className="flex items-start gap-3 text-[11px] text-zinc-500 leading-relaxed">
                   <input type="checkbox" required checked={agreed} onChange={e => setAgreed(e.target.checked)}
                     className="w-4 h-4 mt-0.5 accent-white flex-shrink-0" />
-                  I agree to the <a href="#" className="underline text-zinc-300">privacy policy</a>.
+                  I agree to the <a href="privacy" className="underline text-zinc-300">privacy policy</a>.
                 </label>
 
                 <button type="submit"
